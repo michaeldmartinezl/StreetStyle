@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧢 StreetStyle by Juan Andrés</title>
+  <meta name="description" content="Moda urbana con actitud — Hoodies, Gorras y Busos Oversize. Tienda en línea con carrito y PayPal sandbox.">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #111;
+      color: #eee;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00ffcc;
+      font-size: 2.3em;
+      margin-bottom: 5px;
+    }
+
+    .subtitulo {
+      color: #bbb;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .filtros {
+      margin-bottom: 20px;
+    }
+
+    .filtros select {
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      background: #00ffcc;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .productos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .producto {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 15px;
+      width: 240px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px #00ffcc44;
+    }
+
+    .producto img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .producto h3 {
+      color: #00ffcc;
+      margin: 10px 0 5px;
+    }
+
+    .producto p {
+      color: #ccc;
+      margin: 5px 0;
+    }
+
+    .producto button {
+      background-color: #00ffcc;
+      border: none;
+      color: #111;
+      font-weight: bold;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .producto button:hover {
+      background-color: #00bfa6;
+    }
+
+    .carrito {
+      margin-top: 40px;
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      text-align: left;
+      border: 1px solid #333;
+    }
+
+    .carrito h2 {
+      color: #00ffcc;
+      margin-bottom: 15px;
+    }
+
+    .carrito ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .carrito li {
+      margin: 8px 0;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+    }
+
+    button.vaciar {
+      background-color: #ff4444;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button.vaciar:hover {
+      background-color: #ff2222;
+    }
+
+    button.paypal {
+      background-color: #ffc439;
+      color: #111;
+      border: none;
+      padding: 10px 15px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button.paypal:hover {
+      background-color: #ffb300;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧢 StreetStyle by Juan Andrés</h1>
+  <p class="subtitulo">Moda urbana con actitud — Hoodies, Gorras y Busos Oversize</p>
+
+  <!-- Filtro -->
+  <div class="filtros">
+    <label for="categoria">Filtrar por categoría:</label>
+    <select id="categoria" onchange="filtrarCategoria()">
+      <option value="todos">Todos</option>
+      <option value="Hoodies">Hoodies</option>
+      <option value="Gorras">Gorras</option>
+      <option value="Busos oversize">Busos oversize</option>
+    </select>
+  </div>
+
+  <!-- Productos -->
+  <div id="productos" class="productos"></div>
+
+  <!-- Carrito -->
+  <div class="carrito">
+    <h2>🛍️ Carrito de Compras</h2>
+    <ul id="lista-carrito"></ul>
+    <p><strong>Total: <span id="total">$0</span></strong></p>
+    <div id="paypal-button" style="display:none; margin-top:15px;">
+      <button class="paypal" onclick="procesarPago()">💳 Pagar con PayPal Sandbox</button>
+    </div>
+    <button class="vaciar" onclick="vaciarCarrito()">🧼 Vaciar Carrito</button>
+  </div>
+
+  <script>
+    const productos = [
+      { id: 1, nombre: "Hoodie 'Black Street'", categoria: "Hoodies", precio: 120000, imagen: "https://streetsixty6.com/cdn/shop/files/Untitleddesign_54.png?v=1751181361&width=990" },
+      { id: 2, nombre: "Hoodie 'Retro Gray'", categoria: "Hoodies", precio: 115000, imagen: "https://res.cloudinary.com/wolfandbadger/image/upload/f_auto,q_auto:best,c_pad,b_white,h_800,w_800/products/hoodie-gris-retro-sol-rosa-espalda-valeria__4548aa1f9809fe4a8d43b0484f53586a" },
+      { id: 3, nombre: "Gorra 'NYC Flat'", categoria: "Gorras", precio: 75000, imagen: "https://static.caphunters.hr/13525-large_default/new-era-flat-brim-59fifty-essential-new-york-yankees-mlb-red-fitted-cap.webp" },
+      { id: 4, nombre: "Gorra 'Classic White'", categoria: "Gorras", precio: 70000, imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQk0ujlvQADhW0jNM1U-K1FmPMzbuKeauvKQ&s" },
+      { id: 5, nombre: "Buso Oversize 'Storm'", categoria: "Busos oversize", precio: 95000, imagen: "https://pe.malvaonline.com/cdn/shop/files/BUZSTORMALFGAR-4_JPG.jpg?v=1725562072&width=1946" },
+      { id: 6, nombre: "Buso Oversize 'Skyline'", categoria: "Busos oversize", precio: 99000, imagen: "https://http2.mlstatic.com/D_660086-MLA88718672481_072025-C.jpg" }
+    ];
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    const contenedorProductos = document.getElementById("productos");
+    const listaCarrito = document.getElementById("lista-carrito");
+    const totalCarrito = document.getElementById("total");
+    const paypalBtn = document.getElementById("paypal-button");
+
+    function renderProductos(lista) {
+      contenedorProductos.innerHTML = "";
+      lista.forEach(prod => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <h3>${prod.nombre}</h3>
+          <p><strong>${prod.categoria}</strong></p>
+          <p>Precio: ${formatearCOP(prod.precio)}</p>
+          <button onclick="agregarAlCarrito(${prod.id})">🛒 Agregar</button>
+        `;
+        contenedorProductos.appendChild(div);
+      });
+    }
+
+    function formatearCOP(valor) {
+      return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(valor);
+    }
+
+    function agregarAlCarrito(id) {
+      const productoExistente = carrito.find(p => p.id === id);
+      if (productoExistente) {
+        productoExistente.cantidad++;
+      } else {
+        const producto = productos.find(p => p.id === id);
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+      guardarCarrito();
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = "";
+      let total = 0;
+
+      carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.nombre} x${item.cantidad} - ${formatearCOP(item.precio * item.cantidad)}`;
+        listaCarrito.appendChild(li);
+        total += item.precio * item.cantidad;
+      });
+
+      totalCarrito.textContent = formatearCOP(total);
+      paypalBtn.style.display = total > 0 ? "block" : "none";
+    }
+
+    function guardarCarrito() {
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+    }
+
+    function vaciarCarrito() {
+      if (confirm("¿Seguro que deseas vaciar el carrito?")) {
+        carrito = [];
+        guardarCarrito();
+        actualizarCarrito();
+      }
+    }
+
+    function filtrarCategoria() {
+      const categoriaSeleccionada = document.getElementById("categoria").value;
+      if (categoriaSeleccionada === "todos") {
+        renderProductos(productos);
+      } else {
+        const filtrados = productos.filter(p => p.categoria === categoriaSeleccionada);
+        renderProductos(filtrados);
+      }
+    }
+
+    function procesarPago() {
+      alert("💳 Este es un entorno de pruebas con PayPal Sandbox. Integra tu Client-ID real para activar los pagos.");
+      vaciarCarrito();
+    }
+
+    // Inicialización
+    renderProductos(productos);
+    actualizarCarrito();
+  </script>
+</body>
+</html>
